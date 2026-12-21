@@ -133,4 +133,11 @@ describe("utils.ts", () => {
   ])("Should calculation method for valid string %s", (x) => {
     expect(getCalculationMethodParameter(x)).toBe(x);
   });
+
+  it.each(["toString", "constructor", "valueOf", "__proto__"])(
+    "Should fall back to Turkey for Object.prototype property %s",
+    (prop) => {
+      expect(getCalculationMethodParameter(prop)).toBe("Turkey");
+    },
+  );
 });

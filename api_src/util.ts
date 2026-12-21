@@ -37,7 +37,11 @@ export function getCalculationMethodParameter(
   calculationMethod: string | undefined,
 ): keyof typeof CalculationMethod {
   const val = calculationMethod as keyof typeof CalculationMethod;
-  return val && CalculationMethod[val] ? val : "Turkey";
+  return val &&
+    Object.prototype.hasOwnProperty.call(CalculationMethod, val) &&
+    typeof CalculationMethod[val] === "function"
+    ? val
+    : "Turkey";
 }
 
 export function dateToStandardString(date: Date): DateString {
